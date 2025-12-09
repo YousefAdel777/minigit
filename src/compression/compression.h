@@ -1,3 +1,5 @@
+#pragma once
+
 #include <iostream>
 #include <zlib.h>
 #include <vector>
@@ -6,4 +8,9 @@ using namespace std;
 
 
 bool compressToFile(string content, string filePath);
-bool uncompressFile(string fiilePath);
+
+string decompressFile(string fiilePath);
+
+string getObjectFilePath(string hash);
+
+string getObjectDir(string hash);

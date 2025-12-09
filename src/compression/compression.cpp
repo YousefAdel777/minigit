@@ -37,3 +37,23 @@ bool compressToFile(string content, string filePath) {
     out.close();
     return true;
 }
+
+string decompressFile(string filePath) {
+    ifstream file(filePath, ios::binary);
+    if (file.is_open()) {
+        vector<string> result;
+        uLongf decompressedSize = 8192;
+        vector<unsigned char> decompressed(decompressedSize);
+        vector<unsigned char> compressedData((istreambuf_iterator<char>(file)), {});
+        file.close();
+        int res = uncompress(decompressed.data(), &decompressedSize, compressedData.data(), compressedData.size());
+        if (res != Z_OK) {
+            throw runtime_error("Decompression failed.");
+        }
+        string decompressedStr(reinterpret_cast<const char *>(decompressed.data()), decompressedSize);
+        return decompressedStr;
+    }
+    else {
+        throw runtime_error("Failed to find file.");
+    }
+}
